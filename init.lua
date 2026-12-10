@@ -27,6 +27,15 @@ require("lazy").setup({
   { import = "plugins" },
 }, lazy_config)
 
+vim.lsp.config('pyright', {
+  settings = {
+    python = {
+      pythonPath = vim.fn.getcwd() .. '/.venv/bin/python'
+    }
+  }
+})
+vim.lsp.enable('pyright')
+
 -- load theme
 dofile(vim.g.base46_cache .. "defaults")
 dofile(vim.g.base46_cache .. "statusline")
